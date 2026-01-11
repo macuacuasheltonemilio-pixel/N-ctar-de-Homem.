@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Alpha Brew | Performance Masculina</title>
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body { background-color: #050505; }
+        .alpha-card { background: #0f0f0f; border: 1px solid #1a3a1a; }
+    </style>
+</head>
+<body class="text-white font-sans min-h-screen flex items-center justify-center p-4">
+
+    <div class="max-w-md w-full alpha-card p-8 rounded-2xl shadow-2xl">
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-black text-green-500 tracking-tighter">ALPHA BREW</h1>
+            <p class="text-gray-400 text-xs mt-2 uppercase tracking-widest">Distribuição Oficial Maputo</p>
+        </div>
+        
+        <h2 class="text-lg font-bold mb-6 text-center">🛒 Reservar Entrega Discreta</h2>
+
+        <form id="orderForm" class="space-y-4">
+            <div>
+                <label class="text-xs text-gray-500 ml-1">Nome Completo</label>
+                <input type="text" id="nome" placeholder="Como devemos chamar você?" class="w-full p-3 bg-black border border-gray-800 rounded-lg outline-none focus:border-green-600 transition" required>
+            </div>
+            
+            <div>
+                <label class="text-xs text-gray-500 ml-1">Bairro em Maputo / Matola</label>
+                <input type="text" id="bairro" placeholder="Ex: Polana, T3, Machava" class="w-full p-3 bg-black border border-gray-800 rounded-lg outline-none focus:border-green-600 transition" required>
+            </div>
+
+            <div>
+                <label class="text-xs text-gray-500 ml-1">Telemóvel (WhatsApp)</label>
+                <input type="tel" id="telefone" placeholder="84... ou 82..." class="w-full p-3 bg-black border border-gray-800 rounded-lg outline-none focus:border-green-600 transition" required>
+            </div>
+            
+            <button type="submit" class="w-full bg-green-600 hover:bg-green-700 text-white font-black py-4 rounded-lg uppercase transition-all transform active:scale-95 shadow-lg shadow-green-900/20">
+                Confirmar Pedido agora
+            </button>
+        </form>
+
+        <div class="mt-6 pt-6 border-t border-gray-900 text-center">
+            <p class="text-[10px] text-gray-600 leading-tight">
+                Embalagem totalmente discreta. <br> 
+                Nenhuma menção ao conteúdo ou à marca no exterior.
+            </p>
+        </div>
+    </div>
+
+    <script>
+        // Configurações do Supabase que você enviou
+        const SUPABASE_URL = 'https://bjkxeumgpgafymwljsns.supabase.co';
+        const SUPABASE_KEY = 'sb_publishable_H5n0oXLKDyPAqqI81SxXMQ_vJ1UHtCz';
+        const supabaseClient = supabase.createClient(SUPABASE_URL, SUPABASE_KEY);
+
+        // Função para salvar o pedido
+        document.getElementById('orderForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            
+            const btn = e.target.querySelector('button');
+            btn.innerText = "A PROCESSAR...";
+            btn.disabled = true;
+
+            const { error } = await supabaseClient.from('pedidos').insert([{
+                nome: document.getElementById('nome').value,
+                bairro: document.getElementById('bairro').value,
+                telefone: document.getElementById('telefone').value
+            }]);
+
+            if (error) {
+                alert("Erro ao enviar: " + error.message);
+                btn.innerText = "TENTAR NOVAMENTE";
+                btn.disabled = false;
+            } else {
+                alert("PEDIDO RECEBIDO! O Doutor Saul entrará em contacto em breve para coordenar a entrega.");
+                document.getElementById('orderForm').reset();
+                btn.innerText = "CONFIRMAR PEDIDO AGORA";
+                btn.disabled = false;
+            }
+        });
+    </script>
+
+    <script>
+    (function(){if(!window.chatbase||window.chatbase("getState")!=="initialized"){window.chatbase=(...arguments)=>{if(!window.chatbase.q){window.chatbase.q=[]}window.chatbase.q.push(arguments)};window.chatbase=new Proxy(window.chatbase,{get(target,prop){if(prop==="q"){return target.q}return(...args)=>target(prop,...args)}})}const onLoad=function(){const script=document.createElement("script");script.src="https://www.chatbase.co/embed.min.js";script.id="TjpwRLhG9mQdln3tXyT-W";script.domain="www.chatbase.co";document.body.appendChild(script)};if(document.readyState==="complete"){onLoad()}else{window.addEventListener("load",onLoad)}})();
+    </script>
+
+</body>
+</html>
